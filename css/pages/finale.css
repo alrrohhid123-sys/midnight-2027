@@ -1,0 +1,133 @@
+
+/* ==========================================
+   MIDNIGHT 2027
+   Grand Finale
+   Created by Archive Figure
+========================================== */
+
+#finale {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#finale .finale-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 900px);
+  margin-inline: auto;
+}
+
+#finale .finale-eyebrow {
+  margin-bottom: 28px;
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+#finale .finale-title {
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--font-heading);
+  font-size: clamp(4.5rem, 12vw, 9rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+#finale .finale-title span {
+  display: block;
+  color: var(--gold);
+}
+
+#finale .finale-description {
+  max-width: 580px;
+  margin: 30px auto 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+#finale .finale-divider {
+  width: 64px;
+  height: 1px;
+  margin: 36px auto;
+  background: var(--gold);
+}
+
+#finale .finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+#finale .finale-credit {
+  margin-top: 60px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+#finale .finale-credit a {
+  color: var(--gold-light);
+  transition: color 250ms ease;
+}
+
+#finale .finale-credit a:hover {
+  color: var(--ivory);
+}
+
+#finale .finale-decoration {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(75vw, 700px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(214, 179, 106, 0.12),
+    rgba(214, 179, 106, 0.035) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  #finale .finale-title {
+    font-size: clamp(4rem, 14vw, 6rem);
+  }
+
+  #finale .finale-description {
+    padding-inline: 10px;
+  }
+
+  #finale .finale-credit {
+    margin-top: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  #finale .finale-title {
+    font-size: 3.5rem;
+  }
+
+  #finale .finale-actions {
+    flex-direction: column;
+  }
+
+  #finale .finale-actions .btn {
+    width: 100%;
+  }
+}
