@@ -2,13 +2,14 @@
 /* =====================================
    MIDNIGHT 2027
    Main Application Controller
+   Version 4.0.0
    Created by Archive Figure
 ===================================== */
 
 const MidnightApp = {
   config: {
     name: "MIDNIGHT 2027",
-    version: "3.0.0",
+    version: "4.0.0",
     timezone: "Asia/Jakarta",
     language: "id"
   },
@@ -17,7 +18,6 @@ const MidnightApp = {
     document.documentElement.dataset.app = "midnight-2027";
 
     this.setCurrentYear();
-    this.setActivePage();
     this.initializeReveal();
 
     console.log(
@@ -36,28 +36,8 @@ const MidnightApp = {
       });
   },
 
-  setActivePage() {
-    const currentPage =
-      location.pathname.split("/").pop() || "index.html";
-
-    document.querySelectorAll("[data-page-link]")
-      .forEach(link => {
-        const target = link.getAttribute("href");
-
-        if (!target) return;
-
-        const targetPage = target.split("/").pop();
-
-        if (targetPage === currentPage) {
-          link.classList.add("active");
-          link.setAttribute("aria-current", "page");
-        }
-      });
-  },
-
   initializeReveal() {
-    const elements =
-      document.querySelectorAll("[data-reveal]");
+    const elements = document.querySelectorAll("[data-reveal]");
 
     if (!("IntersectionObserver" in window)) {
       elements.forEach(element => {
