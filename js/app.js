@@ -8,18 +8,17 @@
 const MidnightApp = {
   config: {
     name: "MIDNIGHT 2027",
-    version: "2.0.0",
+    version: "3.0.0",
     timezone: "Asia/Jakarta",
     language: "id"
   },
 
   init() {
+    document.documentElement.dataset.app = "midnight-2027";
+
     this.setCurrentYear();
     this.setActivePage();
     this.initializeReveal();
-    this.initializeNavigation();
-
-    document.documentElement.dataset.app = "midnight-2027";
 
     console.log(
       "%c MIDNIGHT 2027 ",
@@ -27,13 +26,13 @@ const MidnightApp = {
     );
 
     console.log("Created by Archive Figure");
-    console.log("Experience initialized.");
+    console.log("Main application initialized.");
   },
 
   setCurrentYear() {
     document.querySelectorAll("[data-current-year]")
       .forEach(element => {
-        element.textContent = new Date().getFullYear();
+        element.textContent = "2027";
       });
   },
 
@@ -45,7 +44,11 @@ const MidnightApp = {
       .forEach(link => {
         const target = link.getAttribute("href");
 
-        if (target === currentPage) {
+        if (!target) return;
+
+        const targetPage = target.split("/").pop();
+
+        if (targetPage === currentPage) {
           link.classList.add("active");
           link.setAttribute("aria-current", "page");
         }
@@ -76,33 +79,6 @@ const MidnightApp = {
 
     elements.forEach(element => {
       observer.observe(element);
-    });
-  },
-
-  initializeNavigation() {
-    const menuButton =
-      document.querySelector("[data-menu-toggle]");
-
-    const navigation =
-      document.querySelector("[data-navigation]");
-
-    if (!menuButton || !navigation) return;
-
-    menuButton.addEventListener("click", () => {
-      const isOpen =
-        navigation.classList.toggle("is-open");
-
-      menuButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-    });
-
-    navigation.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("is-open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
     });
   }
 };
