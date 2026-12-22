@@ -1,542 +1,84 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="MIDNIGHT 2027 — A New Year. A New Chapter.">
-  <meta name="author" content="Archive Figure">
-
-  <title>MIDNIGHT 2027 — The Full Experience</title>
-
-  <!-- GOOGLE FONTS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- CORE STYLES -->
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
-
-  <!-- PAGE STYLES -->
-  <link rel="stylesheet" href="css/pages/home.css">
-  <link rel="stylesheet" href="css/pages/journey.css">
-  <link rel="stylesheet" href="css/pages/world-clock.css">
-  <link rel="stylesheet" href="css/pages/countdown.css">
-  <link rel="stylesheet" href="css/pages/celebration.css">
-  <link rel="stylesheet" href="css/pages/wishes.css">
-  <link rel="stylesheet" href="css/pages/future-letter.css">
-  <link rel="stylesheet" href="css/pages/resolutions.css">
-  <link rel="stylesheet" href="css/pages/inspiration.css">
-  <link rel="stylesheet" href="css/pages/memories.css">
-  <link rel="stylesheet" href="css/pages/finale.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="MIDNIGHT 2027 — A New Year. A New Chapter.">
+<title>MIDNIGHT 2027 — The Full Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b16;--panel:#111a2e;--gold:#d8b779;--gold2:#f4dfb1;--ivory:#f4f0e8;--muted:#a5a5ad;--line:rgba(216,183,121,.22);--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--bg);color:var(--ivory);font:15px/1.65 var(--sans)}button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}::selection{background:var(--gold);color:var(--bg)}
+#stars,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#stars{z-index:-2}#fireworks{z-index:8}.glow{position:fixed;z-index:-1;width:55vw;height:55vw;max-width:700px;max-height:700px;left:50%;top:35%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(142,105,49,.13),transparent 68%);pointer-events:none}
+.topbar{height:70px;position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(8,11,22,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.brand{font:600 28px var(--serif);letter-spacing:3px;color:var(--gold)}.top-actions{display:flex;gap:9px}.top-actions button,.menu-btn{background:transparent;border:1px solid var(--line);color:var(--ivory);padding:9px 13px;border-radius:30px;font-size:11px;letter-spacing:1px}.menu-btn{display:none}
+.layout{display:flex;min-height:100vh;padding-top:70px}.sidebar{position:fixed;z-index:15;top:70px;bottom:0;left:0;width:245px;padding:28px 18px;background:rgba(10,15,29,.94);border-right:1px solid var(--line);overflow-y:auto;transition:transform .3s}.side-brand{padding:0 12px 24px;border-bottom:1px solid var(--line);margin-bottom:18px}.side-brand strong{display:block;color:var(--gold);font:600 25px var(--serif);letter-spacing:3px}.side-brand small{font-size:9px;letter-spacing:2px;color:var(--muted)}.nav{display:grid;gap:5px}.nav a{padding:10px 12px;border-radius:8px;color:#aaa;font-size:12px;transition:.2s}.nav a:hover,.nav a.active{color:var(--gold2);background:rgba(216,183,121,.09)}.side-foot{position:absolute;bottom:22px;left:30px;color:var(--muted);font-size:9px;letter-spacing:2px}.side-foot b{color:var(--gold)}
+main{width:calc(100% - 245px);margin-left:245px}.page{display:none;min-height:calc(100vh - 70px);padding:clamp(65px,9vh,110px) clamp(22px,7vw,100px);align-items:center}.page.active{display:flex;animation:appear .55s ease both}.container{width:min(100%,1050px);margin:auto}.eyebrow{margin:0 0 18px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase}.hero-title{margin:0;font:500 clamp(65px,11vw,145px)/.78 var(--serif);letter-spacing:-3px}.hero-title span,.section-title span{color:var(--gold)}.section-title{font:500 clamp(48px,7vw,88px)/.9 var(--serif);margin:0 0 24px}.description{max-width:620px;color:#b6b5b2;font-size:15px;margin:28px 0}.small-note{margin-top:45px;color:#777;font-size:9px;letter-spacing:3px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--gold);padding:13px 21px;border-radius:3px;background:var(--gold);color:#111522;font-size:10px;font-weight:700;letter-spacing:1.5px;transition:.25s}.btn:hover{background:transparent;color:var(--gold)}.btn.outline{background:transparent;color:var(--gold)}.btn.outline:hover{background:var(--gold);color:#111522}.actions{display:flex;gap:10px;flex-wrap:wrap}
+.card{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,29,49,.8),rgba(10,15,28,.78));border-radius:12px;box-shadow:0 15px 50px rgba(0,0,0,.12)}.card h3{margin:0 0 8px;font:600 27px var(--serif);color:var(--gold2)}.card p{color:#b6b5b2}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.clock-card{text-align:center;padding:18px 10px}.clock-card h3{font:500 19px var(--serif);margin:0;color:var(--gold2)}.clock-time{font:500 clamp(22px,3vw,32px) var(--serif);margin:8px 0 0;color:var(--ivory);font-variant-numeric:tabular-nums}.clock-date{font-size:10px;color:var(--muted)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:700px;margin:35px 0 20px}.time-unit{text-align:center;padding:22px 10px}.time-number{display:block;font:500 clamp(40px,6vw,70px)/1 var(--serif);color:var(--gold2);font-variant-numeric:tabular-nums}.time-label{display:block;margin-top:12px;color:var(--muted);font-size:9px;letter-spacing:2px}
+.form{display:grid;gap:10px;max-width:700px}.form label{font-size:11px;color:var(--gold2);letter-spacing:1px;margin-top:8px}.form input,.form textarea,.form select{width:100%;padding:13px 14px;color:var(--ivory);background:#090f1d;border:1px solid var(--line);border-radius:6px}.form textarea{resize:vertical}.form select option{background:#10182a}.list{display:grid;gap:10px;margin-top:22px}.list-item{padding:15px 18px;border:1px solid var(--line);border-radius:8px;background:rgba(17,26,46,.65)}.list-item p{margin:5px 0;color:#c7c4bd;overflow-wrap:anywhere}.item-meta{font-size:10px;color:var(--gold);letter-spacing:1px}.item-actions{display:flex;gap:8px;margin-top:10px}.mini-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:5px;font-size:10px}
+.progress{height:7px;background:#263047;border-radius:10px;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#98733e,var(--gold2));transition:width .3s}.quote{font:500 clamp(27px,4vw,48px)/1.2 var(--serif);color:var(--gold2);margin:20px 0}.quote-author{color:var(--muted);font-size:12px;letter-spacing:1px}.memory-image{width:100%;max-height:260px;object-fit:cover;border-radius:7px;margin:12px 0}.footer-credit{margin-top:50px;color:var(--muted);font-size:10px;letter-spacing:2px}.footer-credit strong{color:var(--gold)}
+#fireworks-launch{position:relative;z-index:10}.status{color:var(--gold);font-size:12px;min-height:20px}.empty{color:#777;font-size:12px;padding:15px 0}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:950px){.sidebar{transform:translateX(-100%);box-shadow:20px 0 50px #000}.sidebar.open{transform:translateX(0)}main{width:100%;margin-left:0}.menu-btn{display:inline-block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page{padding:65px 28px 45px}}
+@media(max-width:560px){.topbar{height:62px;padding:0 14px}.layout{padding-top:62px}.sidebar{top:62px}.top-actions button{padding:8px 10px;font-size:9px}.page{min-height:calc(100vh - 62px);padding:55px 19px 40px}.hero-title{font-size:clamp(58px,18vw,95px)}.countdown{gap:7px}.time-unit{padding:16px 4px}.time-number{font-size:38px}.time-label{font-size:8px;letter-spacing:1px}.grid{gap:9px}.card{padding:17px}.actions .btn{flex:1}.section-title{font-size:52px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
-
 <body>
-
-  <!-- BACKGROUND -->
-  <div class="background" aria-hidden="true">
-    <canvas id="starCanvas"></canvas>
-    <canvas id="fireworksCanvas" data-fireworks-canvas></canvas>
-    <div class="ambient-glow"></div>
-  </div>
-
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <a href="#home" class="brand">M·27</a>
-
-    <button type="button"
-      data-menu-toggle
-      aria-label="Open navigation"
-      aria-expanded="false">
-      ☰
-    </button>
-
-    <div class="top-controls">
-      <button type="button" data-language-toggle>ID / EN</button>
-      <button type="button" data-music-toggle>♫ MUSIC</button>
-    </div>
-  </header>
-
-  <!-- EXPERIENCE PROGRESS -->
-  <div class="experience-progress">
-    <div id="progressBar"></div>
-  </div>
-
-  <div class="app-layout">
-
-    <!-- SIDEBAR NAVIGATION -->
-    <aside class="sidebar" data-navigation>
-      <div class="sidebar-brand">
-        <span>M·27</span>
-        <small>THE FULL EXPERIENCE</small>
-      </div>
-
-      <nav aria-label="Main navigation">
-        <a href="#home" data-page-link>01 · Home</a>
-        <a href="#journey" data-page-link>02 · The Journey</a>
-        <a href="#world-clock" data-page-link>03 · World at Midnight</a>
-        <a href="#countdown" data-page-link>04 · Countdown</a>
-        <a href="#celebration" data-page-link>05 · Celebration</a>
-        <a href="#wishes" data-page-link>06 · Wishing Room</a>
-        <a href="#future-letter" data-page-link>07 · Future Letter</a>
-        <a href="#resolutions" data-page-link>08 · Resolution Studio</a>
-        <a href="#inspiration" data-page-link>09 · Words of 2027</a>
-        <a href="#memories" data-page-link>10 · Memory Vault</a>
-        <a href="#finale" data-page-link>11 · Grand Finale</a>
-      </nav>
-
-      <div class="sidebar-footer">
-        CREATED BY<br>
-        <strong>ARCHIVE FIGURE</strong>
-      </div>
-    </aside>
-
-    <!-- MAIN EXPERIENCE -->
-    <main id="experience">
-
-      <!-- 01. HOME -->
-      <section class="section page active" id="home">
-        <div class="container">
-          <p class="eyebrow">A NEW YEAR. A NEW CHAPTER.</p>
-
-          <h1 class="hero-title">
-            MIDNIGHT<br><span>2027</span>
-          </h1>
-
-          <p class="section-description">
-            Satu malam. Seribu kemungkinan. Sebuah awal yang baru.
-          </p>
-
-          <a class="btn btn-primary" href="#journey">
-            EXPLORE EXPERIENCE ↗
-          </a>
-
-          <p class="small-note">CREATED BY ARCHIVE FIGURE</p>
-        </div>
-      </section>
-
-      <!-- 02. THE JOURNEY -->
-      <section class="section page" id="journey">
-        <div class="container">
-          <p class="eyebrow">THE LAST CHAPTER · 2026</p>
-
-          <h2 class="section-title">
-            Every ending<br><span>begins something.</span>
-          </h2>
-
-          <p class="section-description">
-            Setiap perjalanan memiliki cerita. Ada hal yang kita rayakan,
-            pelajari, dan lepaskan.
-          </p>
-
-          <div class="card">
-            <h3>Thank you, 2026.</h3>
-            <p>A chapter closes. A new one awaits.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03. WORLD CLOCK -->
-      <section class="section page" id="world-clock">
-        <div class="container">
-          <p class="eyebrow">ONE WORLD · MANY MIDNIGHTS</p>
-
-          <h2 class="section-title">
-            A World at<br><span>Midnight.</span>
-          </h2>
-
-          <p class="section-description">
-            Saksikan waktu berjalan di berbagai belahan dunia.
-          </p>
-
-          <div class="grid world-clock-grid">
-
-            <div class="card">
-              <h3>Auckland</h3>
-              <p data-world-clock="Pacific/Auckland">--:--:--</p>
-              <small data-world-date="Pacific/Auckland">Loading...</small>
-            </div>
-
-            <div class="card">
-              <h3>Sydney</h3>
-              <p data-world-clock="Australia/Sydney">--:--:--</p>
-              <small data-world-date="Australia/Sydney">Loading...</small>
-            </div>
-
-            <div class="card">
-              <h3>Tokyo</h3>
-              <p data-world-clock="Asia/Tokyo">--:--:--</p>
-              <small data-world-date="Asia/Tokyo">Loading...</small>
-            </div>
-
-            <div class="card">
-              <h3>Singapore</h3>
-              <p data-world-clock="Asia/Singapore">--:--:--</p>
-              <small data-world-date="Asia/Singapore">Loading...</small>
-            </div>
-
-            <div class="card">
-              <h3>Jakarta</h3>
-              <p data-world-clock="Asia/Jakarta">--:--:--</p>
-              <small data-world-date="Asia/Jakarta">Loading...</small>
-            </div>
-
-            <div class="card">
-              <h3>Dubai</h3>
-              <p data-world-clock="Asia/Dubai">--:--:--</p>
-              <small data-world-date="Asia/Dubai">Loading...</small>
-            </div>
-
-            <div class="card">
-              <h3>London</h3>
-              <p data-world-clock="Europe/London">--:--:--</p>
-              <small data-world-date="Europe/London">Loading...</small>
-            </div>
-
-            <div class="card">
-              <h3>New York</h3>
-              <p data-world-clock="America/New_York">--:--:--</p>
-              <small data-world-date="America/New_York">Loading...</small>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- 04. COUNTDOWN -->
-      <section class="section page" id="countdown">
-        <div class="container">
-          <p class="eyebrow">THE MOMENT IS APPROACHING</p>
-
-          <h2 class="section-title">
-            Until the<br><span>new beginning.</span>
-          </h2>
-
-          <div class="countdown">
-
-            <div class="card time-unit">
-              <span data-countdown-days>00</span>
-              <small>DAYS</small>
-            </div>
-
-            <div class="card time-unit">
-              <span data-countdown-hours>00</span>
-              <small>HOURS</small>
-            </div>
-
-            <div class="card time-unit">
-              <span data-countdown-minutes>00</span>
-              <small>MINUTES</small>
-            </div>
-
-            <div class="card time-unit">
-              <span data-countdown-seconds>00</span>
-              <small>SECONDS</small>
-            </div>
-
-          </div>
-
-          <p data-countdown-status aria-live="polite"></p>
-
-          <p class="section-description">
-            01 JANUARY 2027 · 00:00 WIB
-          </p>
-        </div>
-      </section>
-
-      <!-- 05. CELEBRATION -->
-      <section class="section page" id="celebration">
-        <div class="container">
-          <p class="eyebrow">LIGHT UP THE NIGHT</p>
-
-          <h2 class="section-title">
-            A sky full of<br><span>possibilities.</span>
-          </h2>
-
-          <p class="section-description">
-            Luncurkan kembang api dan rayakan malam pergantian tahun.
-          </p>
-
-          <div class="fireworks-stage">
-            <button type="button"
-              data-fireworks-launch
-              class="btn btn-primary">
-              LAUNCH FIREWORKS ✦
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 06. WISHING ROOM -->
-      <section class="section page" id="wishes">
-        <div class="container">
-          <p class="eyebrow">A MESSAGE FOR 2027</p>
-
-          <h2 class="section-title">
-            Make a<br><span>wish.</span>
-          </h2>
-
-          <form data-wish-form class="card">
-            <label for="wishCategory">Category</label>
-
-            <select id="wishCategory" data-wish-category>
-              <option value="Personal">Personal</option>
-              <option value="Career">Career</option>
-              <option value="Family">Family</option>
-              <option value="Education">Education</option>
-              <option value="Other">Other</option>
-            </select>
-
-            <label for="wishInput">Your wish</label>
-
-            <textarea
-              id="wishInput"
-              data-wish-input
-              maxlength="180"
-              rows="4"
-              placeholder="Write your wish..."></textarea>
-
-            <button type="submit" class="btn btn-primary">
-              SAVE MY WISH
-            </button>
-          </form>
-
-          <div data-wish-list></div>
-        </div>
-      </section>
-
-      <!-- 07. FUTURE LETTER -->
-      <section class="section page" id="future-letter">
-        <div class="container">
-          <p class="eyebrow">A LETTER THROUGH TIME</p>
-
-          <h2 class="section-title">
-            Dear future<br><span>me.</span>
-          </h2>
-
-          <form data-future-letter-form class="card">
-            <label for="letterAuthor">Your name</label>
-            <input id="letterAuthor" data-letter-author maxlength="60">
-
-            <label for="letterTitle">Letter title</label>
-            <input id="letterTitle" data-letter-title maxlength="100">
-
-            <label for="letterDate">Open this letter on</label>
-            <input id="letterDate" data-letter-date type="date">
-
-            <label for="letterMessage">Your letter</label>
-            <textarea
-              id="letterMessage"
-              data-letter-message
-              rows="8"></textarea>
-
-            <button type="submit" class="btn btn-primary">
-              SAVE LETTER
-            </button>
-          </form>
-
-          <div data-letter-preview></div>
-
-          <button
-            type="button"
-            class="btn btn-outline"
-            data-letter-download>
-            DOWNLOAD LETTER
-          </button>
-        </div>
-      </section>
-
-      <!-- 08. RESOLUTION STUDIO -->
-      <section class="section page" id="resolutions">
-        <div class="container">
-          <p class="eyebrow">DESIGN YOUR YEAR</p>
-
-          <h2 class="section-title">
-            Make 2027<br><span>count.</span>
-          </h2>
-
-          <form data-goal-form class="card">
-            <label for="goalCategory">Category</label>
-
-            <select id="goalCategory" data-goal-category>
-              <option value="Personal">Personal</option>
-              <option value="Education">Education</option>
-              <option value="Career">Career</option>
-              <option value="Health">Health</option>
-              <option value="Other">Other</option>
-            </select>
-
-            <label for="goalInput">Your goal</label>
-
-            <input
-              id="goalInput"
-              data-goal-input
-              maxlength="150"
-              placeholder="What do you want to achieve?">
-
-            <button type="submit" class="btn btn-primary">
-              ADD GOAL
-            </button>
-          </form>
-
-          <div class="card">
-            <p>
-              <span data-goal-count>0</span> goals completed
-            </p>
-
-            <div class="gold-line" data-goal-progress></div>
-
-            <p data-goal-percentage>0%</p>
-          </div>
-
-          <div data-goal-list></div>
-        </div>
-      </section>
-
-      <!-- 09. WORDS OF 2027 -->
-      <section class="section page" id="inspiration">
-        <div class="container">
-          <p class="eyebrow">WORDS TO LIVE BY</p>
-
-          <h2 class="section-title">
-            Words of<br><span>2027.</span>
-          </h2>
-
-          <div class="card">
-            <p data-quote-category>INSPIRATION</p>
-
-            <h3 data-quote-text>
-              Every new beginning starts with a decision.
-            </h3>
-
-            <p data-quote-author>— MIDNIGHT 2027</p>
-
-            <button type="button"
-              class="btn btn-primary"
-              data-quote-next>
-              NEXT QUOTE
-            </button>
-
-            <button type="button"
-              class="btn btn-outline"
-              data-quote-copy>
-              COPY QUOTE
-            </button>
-
-            <button type="button"
-              class="btn btn-outline"
-              data-quote-share>
-              SHARE QUOTE
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10. MEMORY VAULT -->
-      <section class="section page" id="memories">
-        <div class="container">
-          <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
-
-          <h2 class="section-title">
-            Memory<br><span>Vault.</span>
-          </h2>
-
-          <form data-memory-form class="card">
-            <label for="memoryImage">Choose a photo</label>
-
-            <input
-              id="memoryImage"
-              data-memory-image
-              type="file"
-              accept="image/*">
-
-            <label for="memoryTitle">Memory title</label>
-
-            <input
-              id="memoryTitle"
-              data-memory-title
-              maxlength="100">
-
-            <label for="memoryStory">Your story</label>
-
-            <textarea
-              id="memoryStory"
-              data-memory-story
-              rows="4"></textarea>
-
-            <button type="submit" class="btn btn-primary">
-              SAVE MEMORY
-            </button>
-          </form>
-
-          <div data-memory-list></div>
-        </div>
-      </section>
-
-      <!-- 11. GRAND FINALE -->
-      <section class="section page finale-scene" id="finale">
-        <div class="container">
-          <p class="eyebrow">A NEW CHAPTER BEGINS</p>
-
-          <h2 class="hero-title">
-            HAPPY<br>
-            NEW YEAR<br>
-            <span>2027</span>
-          </h2>
-
-          <p class="section-description">
-            May this year bring endless possibilities.
-          </p>
-
-          <button type="button"
-            class="btn btn-primary"
-            data-share-website>
-            SHARE MIDNIGHT 2027
-          </button>
-
-          <button type="button"
-            class="btn btn-outline"
-            data-copy-website>
-            COPY WEBSITE LINK
-          </button>
-
-          <p class="sidebar-footer">
-            CREATED BY<br>
-            <strong>ARCHIVE FIGURE</strong>
-          </p>
-
-          <a
-            href="https://www.instagram.com/archive_figure/"
-            target="_blank"
-            rel="noopener noreferrer">
-            @ARCHIVE_FIGURE ↗
-          </a>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- JAVASCRIPT -->
-  <script defer src="js/storage.js"></script>
-  <script defer src="js/sharing.js"></script>
-  <script defer src="js/app.js"></script>
-  <script defer src="js/navigation.js"></script>
-  <script defer src="js/language.js"></script>
-  <script defer src="js/music.js"></script>
-  <script defer src="js/countdown.js"></script>
-  <script defer src="js/world-clock.js"></script>
-  <script defer src="js/fireworks.js"></script>
-  <script defer src="js/pages/wishes.js"></script>
-  <script defer src="js/pages/future-letter.js"></script>
-  <script defer src="js/pages/resolutions.js"></script>
-  <script defer src="js/pages/inspiration.js"></script>
-  <script defer src="js/pages/memory.js"></script>
-
+<canvas id="stars" aria-hidden="true"></canvas><canvas id="fireworks" aria-hidden="true"></canvas><div class="glow"></div>
+<header class="topbar">
+  <button class="menu-btn" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+  <a class="brand" href="#home">M·27</a>
+  <div class="top-actions"><button id="languageToggle">ID / EN</button><button id="musicToggle">♫ AMBIENT</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="side-brand"><strong>M·27</strong><small>THE FULL EXPERIENCE</small></div>
+  <nav class="nav" id="nav">
+    <a href="#home" class="active">01 · Home</a><a href="#journey">02 · The Journey</a><a href="#world-clock">03 · World at Midnight</a><a href="#countdown">04 · Countdown</a><a href="#celebration">05 · Celebration</a><a href="#wishes">06 · Wishing Room</a><a href="#future-letter">07 · Future Letter</a><a href="#resolutions">08 · Resolution Studio</a><a href="#inspiration">09 · Words of 2027</a><a href="#memories">10 · Memory Vault</a><a href="#finale">11 · Grand Finale</a>
+  </nav>
+  <div class="side-foot">CREATED BY<br><b>ARCHIVE FIGURE</b></div>
+</aside>
+<main id="experience">
+<section class="page active" id="home"><div class="container"><p class="eyebrow" data-id="A NEW YEAR. A NEW CHAPTER." data-en="A NEW YEAR. A NEW CHAPTER.">A NEW YEAR. A NEW CHAPTER.</p><h1 class="hero-title">MIDNIGHT<br><span>2027</span></h1><p class="description" data-id="Satu malam. Seribu kemungkinan. Sebuah awal yang baru." data-en="One night. A thousand possibilities. A brand-new beginning.">Satu malam. Seribu kemungkinan. Sebuah awal yang baru.</p><a class="btn" href="#journey" data-id="JELAJAHI PENGALAMAN ↗" data-en="EXPLORE EXPERIENCE ↗">JELAJAHI PENGALAMAN ↗</a><p class="small-note">CREATED BY ARCHIVE FIGURE</p></div></section>
+<section class="page" id="journey"><div class="container"><p class="eyebrow">THE LAST CHAPTER · 2026</p><h2 class="section-title">Every ending<br><span>begins something.</span></h2><p class="description" data-id="Setiap perjalanan memiliki cerita. Ada hal yang kita rayakan, pelajari, dan lepaskan." data-en="Every journey has a story. Some things we celebrate, learn from, and let go.">Setiap perjalanan memiliki cerita. Ada hal yang kita rayakan, pelajari, dan lepaskan.</p><div class="card"><h3>Thank you, 2026.</h3><p>A chapter closes. A new one awaits.</p></div></div></section>
+<section class="page" id="world-clock"><div class="container"><p class="eyebrow">ONE WORLD · MANY MIDNIGHTS</p><h2 class="section-title">A World at<br><span>Midnight.</span></h2><p class="description">Waktu saat ini di berbagai belahan dunia.</p><div class="grid" id="clockGrid"></div></div></section>
+<section class="page" id="countdown"><div class="container"><p class="eyebrow">THE MOMENT IS APPROACHING</p><h2 class="section-title">Until the<br><span>new beginning.</span></h2><div class="countdown"><div class="card time-unit"><span class="time-number" id="days">00</span><span class="time-label">DAYS</span></div><div class="card time-unit"><span class="time-number" id="hours">00</span><span class="time-label">HOURS</span></div><div class="card time-unit"><span class="time-number" id="minutes">00</span><span class="time-label">MINUTES</span></div><div class="card time-unit"><span class="time-number" id="seconds">00</span><span class="time-label">SECONDS</span></div></div><p class="status" id="countdownStatus" aria-live="polite"></p><p class="description">01 JANUARY 2027 · 00:00 WIB</p></div></section>
+<section class="page" id="celebration"><div class="container"><p class="eyebrow">LIGHT UP THE NIGHT</p><h2 class="section-title">A sky full of<br><span>possibilities.</span></h2><p class="description">Luncurkan kembang api dan rayakan awal yang baru.</p><button class="btn" id="fireworksLaunch">LAUNCH FIREWORKS ✦</button></div></section>
+<section class="page" id="wishes"><div class="container"><p class="eyebrow">A MESSAGE FOR 2027</p><h2 class="section-title">Make a<br><span>wish.</span></h2><form class="form card" id="wishForm"><label for="wishCategory">CATEGORY</label><select id="wishCategory"><option>Personal</option><option>Career</option><option>Family</option><option>Education</option><option>Other</option></select><label for="wishInput">YOUR WISH</label><textarea id="wishInput" maxlength="180" rows="3" placeholder="Write your wish..."></textarea><button class="btn" type="submit">SAVE MY WISH</button></form><div class="list" id="wishList"></div></div></section>
+<section class="page" id="future-letter"><div class="container"><p class="eyebrow">A LETTER THROUGH TIME</p><h2 class="section-title">Dear future<br><span>me.</span></h2><form class="form card" id="letterForm"><label for="letterAuthor">YOUR NAME</label><input id="letterAuthor" maxlength="60" placeholder="Your name"><label for="letterTitle">LETTER TITLE</label><input id="letterTitle" maxlength="100" placeholder="A letter to my future self"><label for="letterDate">OPEN THIS LETTER ON</label><input id="letterDate" type="date"><label for="letterMessage">YOUR LETTER</label><textarea id="letterMessage" rows="7" placeholder="Write a message for your future self..."></textarea><button class="btn" type="submit">SAVE LETTER</button></form><div class="list" id="letterPreview"></div><button class="btn outline" id="downloadLetter" type="button" style="margin-top:12px">DOWNLOAD LETTER</button></div></section>
+<section class="page" id="resolutions"><div class="container"><p class="eyebrow">DESIGN YOUR YEAR</p><h2 class="section-title">Make 2027<br><span>count.</span></h2><form class="form card" id="goalForm"><label for="goalCategory">CATEGORY</label><select id="goalCategory"><option>Personal</option><option>Education</option><option>Career</option><option>Health</option><option>Other</option></select><label for="goalInput">YOUR GOAL</label><input id="goalInput" maxlength="150" placeholder="What do you want to achieve?"><button class="btn" type="submit">ADD GOAL</button></form><div class="card" style="margin-top:16px"><div><strong id="goalCount">0</strong> goals completed</div><div class="progress"><span id="goalProgress"></span></div><div id="goalPercentage">0%</div></div><div class="list" id="goalList"></div></div></section>
+<section class="page" id="inspiration"><div class="container"><p class="eyebrow">WORDS TO LIVE BY</p><h2 class="section-title">Words of<br><span>2027.</span></h2><div class="card"><p class="item-meta" id="quoteCategory">INSPIRATION</p><blockquote class="quote" id="quoteText">Every new beginning starts with a decision.</blockquote><p class="quote-author" id="quoteAuthor">— MIDNIGHT 2027</p><div class="actions"><button class="btn" id="nextQuote">NEXT QUOTE</button><button class="btn outline" id="copyQuote">COPY</button><button class="btn outline" id="shareQuote">SHARE</button></div></div></div></section>
+<section class="page" id="memories"><div class="container"><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h2 class="section-title">Memory<br><span>Vault.</span></h2><form class="form card" id="memoryForm"><label for="memoryImage">CHOOSE A PHOTO</label><input id="memoryImage" type="file" accept="image/*"><label for="memoryTitle">MEMORY TITLE</label><input id="memoryTitle" maxlength="100" placeholder="A moment to remember"><label for="memoryStory">YOUR STORY</label><textarea id="memoryStory" rows="3" placeholder="Tell the story..."></textarea><button class="btn" type="submit">SAVE MEMORY</button></form><div class="list" id="memoryList"></div></div></section>
+<section class="page" id="finale"><div class="container"><p class="eyebrow">A NEW CHAPTER BEGINS</p><h2 class="hero-title" style="font-size:clamp(58px,9vw,115px)">HAPPY<br>NEW YEAR<br><span>2027</span></h2><p class="description">May this year bring endless possibilities.</p><div class="actions"><button class="btn" id="shareSite">SHARE MIDNIGHT 2027</button><button class="btn outline" id="copySite">COPY WEBSITE LINK</button></div><p class="footer-credit">CREATED BY<br><strong>ARCHIVE FIGURE</strong></p><a href="https://www.instagram.com/archive_figure/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">@ARCHIVE_FIGURE ↗</a></div></section>
+</main></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), pages=[...document.querySelectorAll('.page')], navLinks=[...document.querySelectorAll('.nav a')];
+const store={get(k,f){try{return JSON.parse(localStorage.getItem('m27-'+k))??f}catch{return f}},set(k,v){try{localStorage.setItem('m27-'+k,JSON.stringify(v));return true}catch(e){alert('Penyimpanan browser penuh atau tidak tersedia.');return false}}};
+function showPage(id,update=true){if(!pages.some(p=>p.id===id))id='home';pages.forEach(p=>p.classList.toggle('active',p.id===id));navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+id));if(update&&location.hash!=='#'+id)history.pushState({},'',`#${id}`);$('sidebar').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'})}
+navLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.hash.slice(1))}));document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();showPage('home')});document.querySelector('.btn[href="#journey"]').addEventListener('click',e=>{e.preventDefault();showPage('journey')});window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));$('menuToggle').addEventListener('click',()=>{let o=$('sidebar').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(o))});document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sidebar').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false')}});
+let lang='id';$('languageToggle').addEventListener('click',()=>{lang=lang==='id'?'en':'id';document.querySelectorAll('[data-id]').forEach(el=>el.textContent=el.dataset[lang]);$('languageToggle').textContent=lang==='id'?'ID / EN':'EN / ID'});
+const zones=[['Auckland','Pacific/Auckland'],['Sydney','Australia/Sydney'],['Tokyo','Asia/Tokyo'],['Singapore','Asia/Singapore'],['Jakarta','Asia/Jakarta'],['Dubai','Asia/Dubai'],['London','Europe/London'],['New York','America/New_York']];
+$('clockGrid').innerHTML=zones.map(([n,z])=>`<div class="card clock-card"><h3>${n}</h3><p class="clock-time" data-zone="${z}">--:--:--</p><div class="clock-date" data-date-zone="${z}">Loading...</div></div>`).join('');
+function updateClocks(){document.querySelectorAll('[data-zone]').forEach(el=>{let z=el.dataset.zone,d=new Date();el.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);document.querySelector(`[data-date-zone="${z}"]`).textContent=new Intl.DateTimeFormat(lang==='id'?'id-ID':'en-GB',{timeZone:z,weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(d)})}updateClocks();setInterval(updateClocks,1000);
+const target=Date.parse('2027-01-01T00:00:00+07:00');function updateCountdown(){let diff=target-Date.now();if(diff<=0){$('days').textContent=$('hours').textContent=$('minutes').textContent=$('seconds').textContent='00';$('countdownStatus').textContent='HAPPY NEW YEAR 2027 ✦';return}let d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;$('days').textContent=String(d).padStart(2,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0')}updateCountdown();setInterval(updateCountdown,1000);
+function renderWishes(){let a=store.get('wishes',[]);$('wishList').innerHTML=a.length?a.map((w,i)=>`<div class="list-item"><span class="item-meta">${escapeHTML(w.category)} · ${escapeHTML(w.date)}</span><p>${escapeHTML(w.text)}</p><button class="mini-btn" data-del-wish="${i}">DELETE</button></div>`).join(''):'<p class="empty">Your wishes will appear here.</p>'}function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('wishForm').addEventListener('submit',e=>{e.preventDefault();let t=$('wishInput').value.trim();if(!t)return;let a=store.get('wishes',[]);a.unshift({category:$('wishCategory').value,text:t,date:new Date().toLocaleDateString()});if(store.set('wishes',a)){$('wishInput').value='';renderWishes()}});$('wishList').addEventListener('click',e=>{let b=e.target.closest('[data-del-wish]');if(!b)return;let a=store.get('wishes',[]);a.splice(+b.dataset.delWish,1);store.set('wishes',a);renderWishes()});renderWishes();
+let savedLetter=store.get('letter',null);function renderLetter(){let l=store.get('letter',null);$('letterPreview').innerHTML=l?`<div class="list-item"><span class="item-meta">OPEN ON ${escapeHTML(l.date||'ANYTIME')}</span><h3>${escapeHTML(l.title)}</h3><p>From: ${escapeHTML(l.author)}</p><p>${escapeHTML(l.message).replace(/\n/g,'<br>')}</p></div>`:''}if(savedLetter){$('letterAuthor').value=savedLetter.author||'';$('letterTitle').value=savedLetter.title||'';$('letterDate').value=savedLetter.date||'';$('letterMessage').value=savedLetter.message||''}renderLetter();$('letterForm').addEventListener('submit',e=>{e.preventDefault();let l={author:$('letterAuthor').value.trim(),title:$('letterTitle').value.trim(),date:$('letterDate').value,message:$('letterMessage').value.trim()};if(!l.message){alert('Tulis suratmu terlebih dahulu.');return}if(store.set('letter',l))renderLetter()});$('downloadLetter').addEventListener('click',()=>{let l=store.get('letter',null);if(!l){alert('Simpan surat terlebih dahulu.');return}download(`Dear Future Me\n${l.title}\nFrom: ${l.author}\nOpen on: ${l.date}\n\n${l.message}`,'future-letter-2027.txt','text/plain')});
+function renderGoals(){let a=store.get('goals',[]),done=a.filter(g=>g.done).length,p=a.length?Math.round(done/a.length*100):0;$('goalCount').textContent=done;$('goalProgress').style.width=p+'%';$('goalPercentage').textContent=p+'%';$('goalList').innerHTML=a.length?a.map((g,i)=>`<div class="list-item"><label><input type="checkbox" data-goal-check="${i}" ${g.done?'checked':''}> <b>${escapeHTML(g.category)}</b> — ${escapeHTML(g.text)}</label><div class="item-actions"><button class="mini-btn" data-del-goal="${i}">DELETE</button></div></div>`).join(''):'<p class="empty">Add your first goal for 2027.</p>'}
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();let t=$('goalInput').value.trim();if(!t)return;let a=store.get('goals',[]);a.push({category:$('goalCategory').value,text:t,done:false});if(store.set('goals',a)){$('goalInput').value='';renderGoals()}});$('goalList').addEventListener('change',e=>{let i=e.target.dataset.goalCheck;if(i===undefined)return;let a=store.get('goals',[]);a[+i].done=e.target.checked;store.set('goals',a);renderGoals()});$('goalList').addEventListener('click',e=>{let b=e.target.closest('[data-del-goal]');if(!b)return;let a=store.get('goals',[]);a.splice(+b.dataset.delGoal,1);store.set('goals',a);renderGoals()});renderGoals();
+const quotes=[['INSPIRATION','Every new beginning starts with a decision.','— MIDNIGHT 2027'],['COURAGE','You do not need to see the whole staircase. Just take the first step.','— MARTIN LUTHER KING JR.'],['GROWTH','Small steps every day add up to extraordinary change.','— MIDNIGHT 2027'],['HOPE','The future depends on what you do today.','— MAHATMA GANDHI'],['PURPOSE','Make your life a story worth telling.','— MIDNIGHT 2027']];let qi=0;function renderQuote(){let q=quotes[qi];$('quoteCategory').textContent=q[0];$('quoteText').textContent=q[1];$('quoteAuthor').textContent=q[2]}$('nextQuote').addEventListener('click',()=>{qi=(qi+1)%quotes.length;renderQuote()});$('copyQuote').addEventListener('click',()=>copy(`${$('quoteText').textContent} ${$('quoteAuthor').textContent}`));$('shareQuote').addEventListener('click',()=>share({title:'Words of 2027',text:`${$('quoteText').textContent} ${$('quoteAuthor').textContent}`}));renderQuote();
+const DB='midnight-2027-memories';function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('memories',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}async function getMemories(){let db=await openDB();return new Promise((resolve,reject)=>{let r=db.transaction('memories').objectStore('memories').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}async function saveMemory(item){let db=await openDB();return new Promise((resolve,reject)=>{let r=db.transaction('memories','readwrite').objectStore('memories').add(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}async function deleteMemory(id){let db=await openDB();return new Promise((resolve,reject)=>{let r=db.transaction('memories','readwrite').objectStore('memories').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}async function renderMemories(){try{let a=await getMemories();$('memoryList').innerHTML=a.length?a.map(m=>`<div class="list-item"><span class="item-meta">${escapeHTML(new Date(m.created).toLocaleDateString())}</span><h3>${escapeHTML(m.title)}</h3>${m.image?`<img class="memory-image" src="${m.image}" alt="Memory photo">`:''}<p>${escapeHTML(m.story)}</p><button class="mini-btn" data-del-memory="${m.id}">DELETE</button></div>`).join(''):'<p class="empty">Your saved memories will appear here.</p>'}catch(e){$('memoryList').textContent='Memory storage is not available in this browser.'}}$('memoryForm').addEventListener('submit',async e=>{e.preventDefault();let f=$('memoryImage').files[0],title=$('memoryTitle').value.trim(),story=$('memoryStory').value.trim();if(!title){alert('Isi judul kenangan.');return}if(f&&f.size>8*1024*1024){alert('Ukuran foto maksimal 8 MB.');return}let image='';try{if(f)image=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});await saveMemory({title,story,image,created:new Date().toISOString()});$('memoryForm').reset();renderMemories()}catch(err){alert('Kenangan gagal disimpan. Coba foto yang lebih kecil.')}});$('memoryList').addEventListener('click',async e=>{let b=e.target.closest('[data-del-memory]');if(!b)return;await deleteMemory(Number(b.dataset.delMemory));renderMemories()});renderMemories();
+function download(content,name,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}async function copy(t){try{await navigator.clipboard.writeText(t);alert('Copied.')}catch{alert('Clipboard tidak tersedia di browser ini.')}}async function share(data){if(navigator.share){try{await navigator.share(data)}catch{}}else copy(`${data.title||''}\n${data.text||location.href}`)}$('shareSite').addEventListener('click',()=>share({title:'MIDNIGHT 2027',text:'A New Year. A New Chapter.',url:location.href}));$('copySite').addEventListener('click',()=>copy(location.href));
+let audioCtx=null,osc=null,gain=null,musicOn=false;$('musicToggle').addEventListener('click',async()=>{try{if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();gain=audioCtx.createGain();gain.gain.value=0;gain.connect(audioCtx.destination);osc=audioCtx.createOscillator();osc.type='sine';osc.frequency.value=110;let osc2=audioCtx.createOscillator(),g2=audioCtx.createGain();osc2.type='sine';osc2.frequency.value=164.81;g2.gain.value=.12;osc2.connect(g2).connect(gain);osc.start();osc2.start()}await audioCtx.resume();musicOn=!musicOn;gain.gain.setTargetAtTime(musicOn?.035:0,audioCtx.currentTime,.5);$('musicToggle').textContent=musicOn?'♫ AMBIENT ON':'♫ AMBIENT'}catch{$('musicToggle').textContent='AUDIO UNAVAILABLE'}});
+const star=$('stars'),sctx=star.getContext('2d');let dots=[];function resizeStars(){star.width=innerWidth*devicePixelRatio;star.height=innerHeight*devicePixelRatio;sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);dots=Array.from({length:100},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.2,a:Math.random()*.6+.15,v:Math.random()*.006+.002}))}function drawStars(){sctx.clearRect(0,0,innerWidth,innerHeight);dots.forEach(d=>{d.a+=d.v;if(d.a>.8||d.a<.1)d.v*=-1;sctx.fillStyle=`rgba(244,223,177,${d.a})`;sctx.beginPath();sctx.arc(d.x,d.y,d.r,0,Math.PI*2);sctx.fill()});requestAnimationFrame(drawStars)}resizeStars();addEventListener('resize',resizeStars);drawStars();
+const fc=$('fireworks'),fctx=fc.getContext('2d');let particles=[];function resizeFire(){fc.width=innerWidth*devicePixelRatio;fc.height=innerHeight*devicePixelRatio;fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}resizeFire();addEventListener('resize',resizeFire);function burst(x=Math.random()*innerWidth,y=Math.random()*innerHeight*.55){let hue=Math.random()*45+35;for(let i=0;i<65;i++){let a=Math.random()*Math.PI*2,sp=Math.random()*4+1;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,hue})}}function drawFire(){fctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.012;fctx.fillStyle=`hsla(${p.hue},75%,70%,${p.life})`;fctx.fillRect(p.x,p.y,2.5,2.5)});requestAnimationFrame(drawFire)}drawFire();$('fireworksLaunch').addEventListener('click',()=>{for(let i=0;i<5;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.45)),i*230)});
+showPage(location.hash.slice(1)||'home',false);
+})();
+</script>
 </body>
 </html>
