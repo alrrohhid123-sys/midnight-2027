@@ -1,0 +1,64 @@
+
+/* ==========================================
+   MIDNIGHT 2027
+   Wishes — Wishing Room
+   Created by Archive Figure
+========================================== */
+
+#wishes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#wishes .wishes-header {
+  max-width: 760px;
+  margin-bottom: 42px;
+}
+
+#wishes .section-title {
+  margin-top: 16px;
+}
+
+#wishes .wishes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+#wishes form.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#wishes [data-wish-list] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+#wishes [data-wish-list] > * {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  overflow-wrap: anywhere;
+}
+
+#wishes .wish-empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  #wishes .wishes-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #wishes .wishes-header {
+    margin-bottom: 30px;
+  }
+}
