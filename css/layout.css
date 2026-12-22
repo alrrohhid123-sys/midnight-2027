@@ -1,0 +1,64 @@
+/* MIDNIGHT 2027
+   Layout System
+   Created by Archive Figure
+*/
+
+:root {
+  --navy: #080d1b;
+  --navy-light: #111a2e;
+  --gold: #d6b36a;
+  --gold-light: #f0d99b;
+  --ivory: #f5f0e6;
+  --muted: #9a9daf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--navy);
+  color: var(--ivory);
+  font-family: Arial, sans-serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 32px, 600px);
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+}
