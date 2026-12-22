@@ -1,0 +1,100 @@
+
+/* ==========================================
+   MIDNIGHT 2027
+   Journey — The Last Chapter 2026
+   Created by Archive Figure
+========================================== */
+
+#journey {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#journey .journey-header {
+  max-width: 760px;
+  margin-bottom: 52px;
+}
+
+#journey .journey-header .section-title {
+  margin-top: 16px;
+}
+
+#journey .journey-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+#journey .journey-content .card {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+}
+
+#journey .journey-content .card h3 {
+  margin: 0 0 16px;
+  color: var(--gold-light);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+#journey .journey-content .card p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+#journey .journey-year {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+}
+
+#journey .journey-highlight {
+  border-color: rgba(214, 179, 106, 0.4);
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(214, 179, 106, 0.1),
+      transparent 55%
+    ),
+    var(--glass);
+}
+
+#journey .journey-footer {
+  margin-top: 42px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  color: var(--gold-light);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-style: italic;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  #journey .journey-header {
+    margin-bottom: 32px;
+  }
+
+  #journey .journey-content {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #journey .journey-content .card {
+    min-height: auto;
+  }
+
+  #journey .journey-content .card h3 {
+    font-size: 1.7rem;
+  }
+
+  #journey .journey-footer {
+    margin-top: 30px;
+  }
+}
