@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+
+  <title>MIDNIGHT 2027 — A New Beginning</title>
+
+  <meta name="description" content="Celebrate a new beginning. Welcome 2027 with MIDNIGHT, a luxury digital New Year experience by Archive Figure.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="background">
+    <div class="ambient-glow"></div>
+    <canvas id="starCanvas"></canvas>
+    <canvas id="fireworksCanvas"></canvas>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="navigation">
+    <a href="#home" class="brand">M<span>·</span>27</a>
+
+    <div class="nav-links">
+      <a href="#countdown">Countdown</a>
+      <a href="#wishes">Wishes</a>
+      <a href="#about">About</a>
+    </div>
+
+    <button id="musicToggle" class="music-button" aria-label="Toggle music">
+      <span>♫</span>
+      <span id="musicLabel">MUSIC OFF</span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- 01. HERO -->
+    <section class="hero section" id="home">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          THE NIGHT OF NEW BEGINNINGS
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <p class="hero-pretitle">ONE YEAR ENDS.</p>
+
+        <h1 class="hero-title">
+          HAPPY<br>
+          <span>NEW YEAR</span>
+        </h1>
+
+        <div class="year-display">
+          <span>20</span>
+          <span class="year-gold">27</span>
+        </div>
+
+        <p class="hero-description">
+          A new chapter. A thousand possibilities.<br>
+          Welcome to a beautiful new beginning.
+        </p>
+
+        <a href="#countdown" class="discover-button">
+          <span>DISCOVER THE EXPERIENCE</span>
+          <span class="button-arrow">↓</span>
+        </a>
+
+        <div class="hero-bottom">
+          <span>31 DECEMBER 2026</span>
+          <span>INDONESIA · UTC+7</span>
+        </div>
+
+      </div>
+
+      <div class="scroll-indicator">
+        SCROLL TO EXPLORE
+        <span></span>
+      </div>
+
+    </section>
+
+    <!-- 02. COUNTDOWN -->
+    <section class="countdown-section section" id="countdown">
+
+      <div class="section-heading">
+        <span class="section-label">THE MOMENT APPROACHES</span>
+        <h2>A Moment <em>Before Forever.</em></h2>
+        <p>The countdown to a brand new year.</p>
+      </div>
+
+      <div class="countdown" id="countdownTimer">
+
+        <div class="time-unit">
+          <span id="days">00</span>
+          <small>DAYS</small>
+        </div>
+
+        <span class="time-separator">:</span>
+
+        <div class="time-unit">
+          <span id="hours">00</span>
+          <small>HOURS</small>
+        </div>
+
+        <span class="time-separator">:</span>
+
+        <div class="time-unit">
+          <span id="minutes">00</span>
+          <small>MINUTES</small>
+        </div>
+
+        <span class="time-separator">:</span>
+
+        <div class="time-unit">
+          <span id="seconds">00</span>
+          <small>SECONDS</small>
+        </div>
+
+      </div>
+
+      <p class="countdown-note">
+        UNTIL THE CLOCK STRIKES MIDNIGHT
+      </p>
+
+    </section>
+
+    <!-- 03. FIREWORKS -->
+    <section class="fireworks-section section" id="fireworks">
+
+      <div class="section-heading">
+        <span class="section-label">A NIGHT TO REMEMBER</span>
+        <h2>Light Up <em>The Night.</em></h2>
+        <p>Every light tells a story. Every moment begins again.</p>
+      </div>
+
+      <div class="fireworks-stage" id="fireworksStage">
+
+        <div class="fireworks-message">
+          <span>MAKE A WISH</span>
+          <h2>Let Your Dreams<br>Take Flight.</h2>
+          <p>Tap anywhere in the night sky.</p>
+        </div>
+
+        <button id="fireworksButton" class="fireworks-button">
+          ✦ CREATE FIREWORKS
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- 04. WISHES -->
+    <section class="wishes-section section" id="wishes">
+
+      <div class="section-heading">
+        <span class="section-label">WORDS FOR A NEW BEGINNING</span>
+        <h2>Dear <em>2027.</em></h2>
+        <p>Every new year deserves a beautiful wish.</p>
+      </div>
+
+      <div class="wish-container">
+
+        <div class="wish-card" id="wishCard">
+
+          <span class="wish-decoration">✦</span>
+
+          <span class="wish-card-label">A PERSONAL MESSAGE</span>
+
+          <h3>MY WISH<br>FOR 2027</h3>
+
+          <div class="wish-divider"></div>
+
+          <p id="wishPreview">
+            May this year bring new hope,
+            beautiful memories and endless possibilities.
+          </p>
+
+          <span class="wish-author" id="wishAuthor">
+            — SOMEONE WITH A DREAM
+          </span>
+
+          <span class="wish-card-year">2027</span>
+
+        </div>
+
+        <div class="wish-form">
+
+          <label for="visitorName">YOUR NAME</label>
+          <input
+            type="text"
+            id="visitorName"
+            maxlength="35"
+            placeholder="Enter your name"
+          >
+
+          <label for="visitorWish">YOUR WISH</label>
+          <textarea
+            id="visitorWish"
+            maxlength="180"
+            placeholder="Write your hope for 2027..."
+          ></textarea>
+
+          <button id="generateWish" class="gold-button">
+            CREATE MY WISH CARD ✦
+          </button>
+
+          <button id="downloadWish" class="outline-button">
+            SAVE MY CARD
+          </button>
+
+          <p class="form-note">
+            Create a wish. Keep the memory. Share the moment.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 05. GRAND FINALE -->
+    <section class="finale-section section" id="about">
+
+      <span class="section-label">A NEW CHAPTER BEGINS</span>
+
+      <h2>
+        HERE'S TO<br>
+        <span>2027.</span>
+      </h2>
+
+      <p>
+        May the coming year be filled with courage,
+        happiness, meaningful moments and beautiful beginnings.
+      </p>
+
+      <button id="finaleButton" class="gold-button">
+        CELEBRATE 2027 ✦
+      </button>
+
+      <div class="finale-signature">
+        CREATED BY<br>
+        <strong>ARCHIVE FIGURE</strong>
+      </div>
+
+      <a
+        class="instagram-link"
+        href="https://www.instagram.com/archive_figure/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        FOLLOW OUR JOURNEY ON INSTAGRAM ↗
+      </a>
+
+      <footer>
+        <span>© 2027 MIDNIGHT</span>
+        <span>MADE TO CELEBRATE NEW BEGINNINGS.</span>
+      </footer>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
