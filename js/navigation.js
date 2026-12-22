@@ -18,23 +18,40 @@ const MidnightNavigation = {
 
     if (!toggle || !nav) return;
 
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
+    const closeMenu = () => {
+      nav.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
 
-      toggle.setAttribute("aria-expanded", String(open));
+    toggle.addEventListener("click", () => {
+      const open = !nav.classList.contains("is-open");
+
+      nav.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
     });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    this.closeMenu = closeMenu;
   },
 
   setupActiveLinks() {
-    const current = location.pathname.split("/").pop() || "index.html";
+    const currentPath = location.pathname.replace(/\/+$/, "");
 
     document.querySelectorAll("[data-page-link]").forEach(link => {
-      const target = link.getAttribute("href");
+      const target = new URL(link.getAttribute("href"), location.href);
+      const targetPath = target.pathname.replace(/\/+$/, "");
 
-      if (target === current) {
+      if (targetPath === currentPath) {
         link.classList.add("active");
         link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove("active");
+        link.removeAttribute("aria-current");
       }
     });
   },
@@ -42,12 +59,7 @@ const MidnightNavigation = {
   setupKeyboard() {
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
-        const nav = document.querySelector("[data-navigation]");
-        const toggle = document.querySelector("[data-menu-toggle]");
-
-        nav?.classList.remove("is-open");
-        document.body.classList.remove("menu-open");
-        toggle?.setAttribute("aria-expanded", "false");
+        this.closeMenu?.();
       }
     });
   }
