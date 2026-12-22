@@ -18,7 +18,7 @@ const Midnight = {
     version: "4.0.0",
     timezone: "Asia/Jakarta",
     targetDate: "2027-01-01T00:00:00+07:00",
-    musicPath: "assets/audio/midnight-2027.mp3",
+    musicPath: "/midnight-2027/assets/audio/midnight-2027.mp3",
     maxWishLength: 180
   },
 
