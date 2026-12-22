@@ -1,12 +1,19 @@
 
-/* MIDNIGHT 2027
+/* =====================================
+   MIDNIGHT 2027
    Reusable UI Components
    Created by Archive Figure
-*/
+===================================== */
 
 :root {
   --border-gold: rgba(214, 179, 106, 0.25);
+  --border-gold-hover: rgba(214, 179, 106, 0.65);
+  --card-background: rgba(255, 255, 255, 0.025);
 }
+
+/* =====================================
+   TYPOGRAPHY
+===================================== */
 
 .eyebrow {
   color: var(--gold);
@@ -41,6 +48,10 @@
   margin: 24px 0;
 }
 
+/* =====================================
+   BUTTONS
+===================================== */
+
 .btn {
   display: inline-flex;
   justify-content: center;
@@ -50,7 +61,17 @@
   border: 1px solid var(--border-gold);
   border-radius: 3px;
   cursor: pointer;
-  transition: .3s ease;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: background 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              transform 0.3s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .btn-primary {
@@ -73,24 +94,72 @@
   color: var(--gold);
 }
 
+/* =====================================
+   CARDS
+===================================== */
+
 .card {
-  background: rgba(255,255,255,.025);
+  background: var(--card-background);
   border: 1px solid var(--border-gold);
   border-radius: 8px;
   padding: 28px;
-  transition: .3s ease;
+  transition: border-color 0.3s ease,
+              transform 0.3s ease,
+              background 0.3s ease;
 }
 
 .card:hover {
-  border-color: rgba(214,179,106,.65);
+  border-color: var(--border-gold-hover);
   transform: translateY(-4px);
 }
+
+/* =====================================
+   DIVIDERS
+===================================== */
 
 .divider {
   width: 100%;
   height: 1px;
   background: var(--border-gold);
 }
+
+/* =====================================
+   FORM ELEMENTS
+===================================== */
+
+input,
+textarea,
+select {
+  width: 100%;
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 13px 15px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--gold);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
 
 @media (max-width: 768px) {
   .card {
@@ -99,5 +168,9 @@
 
   .btn {
     padding: 13px 19px;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 8vw, 46px);
   }
 }
