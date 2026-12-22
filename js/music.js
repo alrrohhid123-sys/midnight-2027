@@ -8,11 +8,22 @@
 const MidnightMusic = {
   audio: null,
   isPlaying: false,
+  defaultVolume: 0.45,
 
   init() {
-    this.audio = new Audio("assets/audio/midnight-2027.mp3");
+    const musicScript = [...document.scripts].find(script =>
+      /(?:^|\/)music\.js(?:\?|$)/.test(script.src)
+    );
+
+    const audioURL = musicScript
+      ? new URL("../assets/audio/midnight-2027.mp3", musicScript.src).href
+      : new URL("assets/audio/midnight-2027.mp3", document.baseURI).href;
+
+    this.audio = new Audio(audioURL);
     this.audio.loop = true;
-    this.audio.volume = 0.45;
+    this.audio.volume = this.defaultVolume;
+    this.audio.preload = "auto";
+
     this.bindControls();
     this.updateUI();
 
@@ -38,7 +49,7 @@ const MidnightMusic = {
       try {
         await this.audio.play();
       } catch (error) {
-        console.warn("Playback requires user interaction.", error);
+        console.warn("Music playback failed:", error);
       }
     } else {
       this.audio.pause();
@@ -50,8 +61,11 @@ const MidnightMusic = {
   setVolume(value) {
     if (!this.audio) return;
 
-    this.audio.volume = Math.max(0, Math.min(1, Number(value)));
-    this.audio.muted = this.audio.volume === 0;
+    const volume = Math.max(0, Math.min(1, Number(value)));
+
+    this.audio.volume = volume;
+    this.audio.muted = volume === 0;
+    this.updateUI();
   },
 
   mute() {
@@ -79,7 +93,10 @@ const MidnightMusic = {
 
   updateUI() {
     document.querySelectorAll("[data-music-toggle]").forEach(button => {
-      button.textContent = this.isPlaying ? "PAUSE MUSIC" : "PLAY MUSIC";
+      button.textContent = this.isPlaying
+        ? "PAUSE MUSIC"
+        : "PLAY MUSIC";
+
       button.setAttribute("aria-pressed", String(this.isPlaying));
     });
 
