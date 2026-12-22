@@ -1,79 +1,194 @@
 
-/* MIDNIGHT 2027
+/* ==========================================
+   MIDNIGHT 2027
    Responsive Design System
    Created by Archive Figure
-*/
+========================================== */
 
-/* Large Desktop */
-@media (min-width: 1440px) {
+/* TABLET */
+
+@media (max-width: 1024px) {
+  :root {
+    --container-width: 900px;
+  }
+
   .container {
-    max-width: 1320px;
+    width: min(100% - 48px, 900px);
   }
 
-  .section {
-    padding: 120px 0;
-  }
-}
-
-/* Laptop */
-@media (min-width: 1024px) and (max-width: 1439px) {
-  .container {
-    width: min(1120px, calc(100% - 64px));
-  }
-}
-
-/* Tablet */
-@media (min-width: 769px) and (max-width: 1023px) {
-  .container {
-    width: calc(100% - 48px);
-  }
-
-  .section {
-    padding: 80px 0;
-  }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-
-  .section {
-    padding: 60px 0;
+  .world-clock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .section-title {
-    font-size: clamp(32px, 9vw, 44px);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .hero-title {
+    font-size: clamp(4rem, 10vw, 7rem);
+  }
+}
+
+/* MOBILE LANDSCAPE & SMALL TABLET */
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 32px, 600px);
+  }
+
+  .section {
+    min-height: 100svh;
+    padding: 88px 16px 64px;
+  }
+
+  .hero-title {
+    font-size: clamp(3.5rem, 13vw, 5.5rem);
+    line-height: 0.95;
+  }
+
+  .section-title {
+    font-size: clamp(2.3rem, 9vw, 3.5rem);
   }
 
   .section-description {
-    font-size: 14px;
+    font-size: 0.95rem;
   }
 
-  .desktop-only {
-    display: none !important;
+  .world-clock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .countdown {
+    gap: 12px;
+  }
+
+  .time-unit {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .time-unit strong {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .time-unit span {
+    font-size: 0.7rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  form.card {
+    gap: 14px;
+  }
+
+  .btn {
+    min-height: 46px;
   }
 }
 
-/* Small Mobile */
-@media (max-width: 380px) {
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
   .container {
-    width: calc(100% - 24px);
+    width: calc(100% - 28px);
+  }
+
+  .section {
+    padding: 80px 14px 52px;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 15vw, 4.5rem);
   }
 
   .section-title {
-    font-size: 30px;
+    font-size: 2.35rem;
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+  }
+
+  .world-clock-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .time-unit {
+    padding: 14px 8px;
+  }
+
+  .time-unit strong {
+    font-size: 2.4rem;
   }
 
   .btn {
     width: 100%;
+    justify-content: center;
+  }
+
+  .card {
+    padding: 17px;
+    border-radius: 14px;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
-/* Wide Screen Safety */
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
+/* VERY SMALL SCREENS */
+
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .countdown {
+    gap: 8px;
+  }
+
+  .time-unit strong {
+    font-size: 2rem;
+  }
+}
+
+/* LANDSCAPE PHONE */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .section {
+    min-height: auto;
+    padding-top: 90px;
+    padding-bottom: 60px;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .card,
+  .btn {
+    transition: none !important;
+    animation: none !important;
+  }
 }
