@@ -1,0 +1,103 @@
+
+/* MIDNIGHT 2027
+   Reusable UI Components
+   Created by Archive Figure
+*/
+
+:root {
+  --border-gold: rgba(214, 179, 106, 0.25);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 62px);
+  line-height: 1.1;
+  font-weight: 400;
+  margin: 16px 0;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.8;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.gold-line {
+  width: 64px;
+  height: 1px;
+  background: var(--gold);
+  margin: 24px 0;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid var(--border-gold);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ivory);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.card {
+  background: rgba(255,255,255,.025);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  padding: 28px;
+  transition: .3s ease;
+}
+
+.card:hover {
+  border-color: rgba(214,179,106,.65);
+  transform: translateY(-4px);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-gold);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 20px;
+  }
+
+  .btn {
+    padding: 13px 19px;
+  }
+}
