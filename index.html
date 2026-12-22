@@ -56,7 +56,40 @@ main{margin-left:245px;padding:72px 0 0;min-height:100vh}.page{display:none;min-
 <section class="page" id="journey"><div class="container"><div class="eyebrow" data-i18n="journey_eye">BAB TERAKHIR · 2026</div><h2 class="display" data-i18n-html="journey_title">Setiap akhir<br><span>memulai sesuatu.</span></h2><p class="lead" data-i18n="journey_lead">Setiap perjalanan memiliki cerita. Ada hal yang kita rayakan, pelajari, dan lepaskan.</p><div class="grid"><div class="tile"><small>01 · <span data-i18n="tile_gratitude">SYUKURI</span></small><strong data-i18n="tile_one">Hal yang telah berlalu.</strong><p data-i18n="tile_one_p">Kenang setiap langkah, termasuk yang terasa berat.</p></div><div class="tile"><small>02 · <span data-i18n="tile_learn">PELAJARI</span></small><strong data-i18n="tile_two">Hal yang membentukmu.</strong><p data-i18n="tile_two_p">Setiap pengalaman membawa pelajaran berharga.</p></div><div class="tile"><small>03 · <span data-i18n="tile_release">LEPASKAN</span></small><strong data-i18n="tile_three">Yang tak perlu dibawa.</strong><p data-i18n="tile_three_p">Beri ruang bagi hal-hal baik yang akan datang.</p></div></div><div class="rule"></div><h2 class="display" style="font-size:48px" data-i18n="thanks_2026">Terima kasih, 2026.</h2><p class="lead" data-i18n="journey_end">Satu bab berakhir. Bab baru menanti.</p><button class="outline-btn" data-go="world-clock" data-i18n="next_world">LIHAT DUNIA ↗</button></div></section>
 <section class="page" id="world-clock"><div class="container"><div class="eyebrow" data-i18n="clock_eye">SATU DUNIA · BANYAK TENGAH MALAM</div><h2 class="display" data-i18n-html="clock_title">Dunia Menjelang<br><span>Tengah Malam.</span></h2><p class="lead" data-i18n="clock_lead">Waktu saat ini di berbagai belahan dunia.</p><div class="clock-grid" id="clockGrid"></div><div class="button-row" style="justify-content:center;margin-top:32px"><button class="outline-btn" data-go="countdown" data-i18n="next_countdown">LANJUT KE HITUNG MUNDUR →</button></div></div></section>
 <section class="page" id="countdown"><div class="container count-wrap"><div class="eyebrow" data-i18n="count_eye">MOMEN ITU SEMAKIN DEKAT</div><h2 class="display" data-i18n-html="count_title">Menuju<br><span>awal yang baru.</span></h2><div class="count-grid"><div class="count-box"><div class="count-num" id="days">000</div><div class="count-label" data-i18n="days">HARI</div></div><div class="count-box"><div class="count-num" id="hours">00</div><div class="count-label" data-i18n="hours">JAM</div></div><div class="count-box"><div class="count-num" id="minutes">00</div><div class="count-label" data-i18n="minutes">MENIT</div></div><div class="count-box"><div class="count-num" id="seconds">00</div><div class="count-label" data-i18n="seconds">DETIK</div></div></div><div class="date-line">01 JANUARI 2027 · 00:00 WIB</div><p class="lead" id="countMessage" data-i18n="count_msg">Sebuah awal baru sedang menanti.</p><button class="outline-btn" data-go="celebration" data-i18n="celebrate_btn">RAYAKAN ↗</button></div></section>
-<section class="page" id="celebration"><div class="container"><div class="eyebrow" data-i18n="fire_eye">NYALAKAN LANGIT MALAM</div><h2 class="display" data-i18n-html="fire_title">Langit penuh<br><span>kemungkinan.</span></h2><p class="lead" data-i18n="fire_lead">Klik atau geser layar untuk menyalakan kembang api. Coba tekan tombol di bawah untuk pertunjukan singkat.</p><button class="gold-btn" id="fireworksLaunch" data-i18n="fire_btn">LUNCURKAN KEMBANG API ✦</button><div class="rule"></div><p style="font-size:10px;color:var(--muted)" data-i18n="fire_hint">Sentuh atau klik area halaman ini, lalu geser untuk membuat jejak cahaya.</p></div></section>
+
+<section class="page" id="celebration">
+  <div class="container">
+    <div class="eyebrow" data-i18n="fire_eye">
+      NYALAKAN LANGIT MALAM
+    </div>
+
+    <h2 class="display" data-i18n-html="fire_title">
+      Langit penuh<br><span>kemungkinan.</span>
+    </h2>
+
+    <p class="lead" data-i18n="fire_lead">
+      Klik atau geser layar untuk menyalakan kembang api.
+      Coba tekan tombol di bawah untuk pertunjukan singkat.
+    </p>
+
+    <button class="gold-btn" id="fireworksLaunch" data-i18n="fire_btn">
+      LUNCURKAN KEMBANG API ✦
+    </button>
+
+    <div class="rule"></div>
+
+    <p style="font-size:10px;color:var(--muted)" data-i18n="fire_hint">
+      Sentuh atau klik area halaman ini, lalu geser untuk membuat jejak cahaya.
+    </p>
+
+    <div class="button-row" style="justify-content:center;margin-top:32px">
+      <button class="outline-btn" data-go="wishes">
+        LANJUT KE RUANG HARAPAN →
+      </button>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="wishes"><div class="container"><div class="eyebrow" data-i18n="wishes_eye">PESAN UNTUK 2027</div><h2 class="display" data-i18n-html="wishes_title">Tuliskan<br><span>harapanmu.</span></h2><div class="panel"><form id="wishForm" class="form-grid"><div class="field"><label data-i18n="category">KATEGORI</label><select id="wishCategory"><option>Pribadi</option><option>Karier</option><option>Keluarga</option><option>Pendidikan</option><option>Lainnya</option></select></div><div class="field"><label data-i18n="wish_label">HARAPANMU</label><input id="wishText" maxlength="180" required data-i18n-placeholder="wish_placeholder" placeholder="Tuliskan harapanmu..."></div><div class="field full"><button class="gold-btn" type="submit" data-i18n="save_wish">SIMPAN HARAPAN</button></div></form></div><div id="wishesList"></div></div></section>
 <section class="page" id="future-letter"><div class="container"><div class="eyebrow" data-i18n="letter_eye">SURAT MENEMBUS WAKTU</div><h2 class="display" data-i18n-html="letter_title">Untuk diriku<br><span>di masa depan.</span></h2><div class="panel"><form id="letterForm" class="form-grid"><div class="field"><label data-i18n="your_name">NAMAMU</label><input id="letterName" required data-i18n-placeholder="name_placeholder" placeholder="Nama kamu"></div><div class="field"><label data-i18n="letter_subject">JUDUL SURAT</label><input id="letterSubject" required data-i18n-placeholder="subject_placeholder" placeholder="Untuk diriku di masa depan"></div><div class="field full"><label data-i18n="open_date">BUKA SURAT INI PADA</label><input id="letterDate" type="date" value="2028-01-01"></div><div class="field full"><label data-i18n="letter_body">ISI SURATMU</label><textarea id="letterBody" required data-i18n-placeholder="letter_placeholder" placeholder="Tuliskan pesan untuk dirimu di masa depan..."></textarea></div><div class="field full"><div class="button-row"><button class="gold-btn" type="submit" data-i18n="save_letter">SIMPAN SURAT</button><button class="outline-btn" type="button" id="downloadLetter" data-i18n="download_letter">UNDUH SURAT</button></div></div></form></div><div id="letterStatus" class="empty" data-i18n="letter_empty">Surat yang kamu simpan akan tersedia di perangkat ini.</div></div></section>
 <section class="page" id="resolutions"><div class="container"><div class="eyebrow" data-i18n="goals_eye">RANCANG TAHUNMU</div><h2 class="display" data-i18n-html="goals_title">Jadikan 2027<br><span>berarti.</span></h2><div class="panel"><form id="goalForm" class="form-grid"><div class="field"><label data-i18n="category">KATEGORI</label><select id="goalCategory"><option>Pribadi</option><option>Kesehatan</option><option>Pendidikan</option><option>Karier</option><option>Keuangan</option><option>Lainnya</option></select></div><div class="field"><label data-i18n="goal_label">RESOLUSIMU</label><input id="goalText" maxlength="140" required data-i18n-placeholder="goal_placeholder" placeholder="Apa yang ingin kamu capai?"></div><div class="field full"><button class="gold-btn" type="submit" data-i18n="add_goal">TAMBAH RESOLUSI</button></div></form></div><div id="goalsSummary" class="lead"></div><div id="goalsList"></div></div></section>
