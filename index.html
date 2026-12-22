@@ -6,19 +6,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b16">
   <meta name="description" content="MIDNIGHT 2027 — A New Year's Eve digital experience by Archive Figure.">
+  <meta name="author" content="Archive Figure">
+  <meta property="og:title" content="MIDNIGHT 2027 — A New Chapter">
+  <meta property="og:description" content="One night. A thousand possibilities. A beautiful new beginning.">
+  <meta property="og:type" content="website">
+
   <title>MIDNIGHT 2027 — The Full Experience</title>
 
+  <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- MODULAR STYLESHEETS -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- EXISTING VISUAL DESIGN -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- BACKGROUND -->
-  <div class="background">
+  <!-- BACKGROUND EXPERIENCE -->
+  <div class="background" aria-hidden="true">
     <canvas id="starCanvas"></canvas>
     <canvas id="fireworksCanvas"></canvas>
     <div class="ambient-glow"></div>
@@ -26,26 +40,55 @@
 
   <!-- TOP NAVIGATION -->
   <header class="topbar">
-    <a href="#" class="brand" id="homeButton">M·27</a>
+    <a href="#" class="brand" id="homeButton" aria-label="MIDNIGHT 2027 Home">
+      M·27
+    </a>
 
     <div class="top-controls">
-      <button id="languageButton" class="control-button">ID / EN</button>
-      <button id="musicButton" class="control-button">♫ MUSIC OFF</button>
-      <button id="fullscreenButton" class="control-button" aria-label="Fullscreen">⛶</button>
+      <button
+        id="languageButton"
+        class="control-button"
+        type="button"
+        aria-label="Change language"
+      >
+        ID / EN
+      </button>
+
+      <button
+        id="musicButton"
+        class="control-button"
+        type="button"
+        aria-label="Toggle music"
+      >
+        ♫ MUSIC OFF
+      </button>
+
+      <button
+        id="fullscreenButton"
+        class="control-button"
+        type="button"
+        aria-label="Toggle fullscreen"
+      >
+        ⛶
+      </button>
     </div>
   </header>
 
-  <!-- PROGRESS -->
-  <div class="experience-progress">
+  <!-- EXPERIENCE PROGRESS -->
+  <div class="experience-progress" aria-hidden="true">
     <div id="progressBar"></div>
   </div>
 
+  <!-- MAIN EXPERIENCE -->
   <main id="experience">
 
-    <!-- SCENE 1: ENTRANCE -->
+    <!-- SCENE 01: THE OPENING -->
     <section class="scene active" id="scene0">
       <div class="scene-content entrance-content">
-        <p class="eyebrow" data-id="PRESENTING A NEW EXPERIENCE" data-en="PRESENTING A NEW EXPERIENCE">
+
+        <p class="eyebrow"
+           data-id="PRESENTING A NEW EXPERIENCE"
+           data-en="PRESENTING A NEW EXPERIENCE">
           PRESENTING A NEW EXPERIENCE
         </p>
 
@@ -62,21 +105,26 @@
           Satu malam. Seribu kemungkinan. Sebuah awal yang baru.
         </p>
 
-        <button class="primary-button" id="enterButton">
-          <span data-id="MASUK KE PENGALAMAN" data-en="ENTER THE EXPERIENCE">
+        <button class="primary-button" id="enterButton" type="button">
+          <span
+            data-id="MASUK KE PENGALAMAN"
+            data-en="ENTER THE EXPERIENCE">
             MASUK KE PENGALAMAN
           </span>
-          <span>↗</span>
+          <span aria-hidden="true">↗</span>
         </button>
 
-        <p class="small-note">31 DECEMBER 2026 · 00:00 WIB</p>
+        <p class="small-note">
+          31 DECEMBER 2026 · 00:00 WIB
+        </p>
+
       </div>
     </section>
 
-
-    <!-- SCENE 2: THE JOURNEY -->
+    <!-- SCENE 02: THE JOURNEY -->
     <section class="scene" id="scene1">
       <div class="scene-content">
+
         <p class="eyebrow">THE JOURNEY · 2026</p>
 
         <h2 class="section-title">
@@ -93,52 +141,58 @@
         <div class="journey-quote">
           "The best is yet to come."
         </div>
+
       </div>
     </section>
 
+    <!-- SCENE 03: THE COUNTDOWN -->
+    <section class="scene" id="scene2">
+      <div class="scene-content">
 
-   <!-- SCENE 3: COUNTDOWN -->
-<section class="scene" id="scene2">
-  <div class="scene-content">
-    <p class="eyebrow">THE MOMENT IS APPROACHING</p>
+        <p class="eyebrow">THE MOMENT IS APPROACHING</p>
 
-    <h2 class="section-title">
-      Until the<br>
-      <span>new beginning.</span>
-    </h2>
+        <h2 class="section-title">
+          Until the<br>
+          <span>new beginning.</span>
+        </h2>
 
-    <div class="countdown" id="countdown">
-      <div class="time-unit">
-        <span id="days" data-countdown-days>00</span>
-        <small>DAYS</small>
+        <div class="countdown" id="countdown">
+
+          <div class="time-unit">
+            <span id="days" data-countdown-days>00</span>
+            <small>DAYS</small>
+          </div>
+
+          <div class="time-unit">
+            <span id="hours" data-countdown-hours>00</span>
+            <small>HOURS</small>
+          </div>
+
+          <div class="time-unit">
+            <span id="minutes" data-countdown-minutes>00</span>
+            <small>MINUTES</small>
+          </div>
+
+          <div class="time-unit">
+            <span id="seconds" data-countdown-seconds>00</span>
+            <small>SECONDS</small>
+          </div>
+
+        </div>
+
+        <p class="section-description">
+          01 JANUARY 2027 · 00:00 WIB
+        </p>
+
+        <p data-countdown-status aria-live="polite"></p>
+
       </div>
+    </section>
 
-      <div class="time-unit">
-        <span id="hours" data-countdown-hours>00</span>
-        <small>HOURS</small>
-      </div>
-
-      <div class="time-unit">
-        <span id="minutes" data-countdown-minutes>00</span>
-        <small>MINUTES</small>
-      </div>
-
-      <div class="time-unit">
-        <span id="seconds" data-countdown-seconds>00</span>
-        <small>SECONDS</small>
-      </div>
-    </div>
-
-    <p class="section-description">01 JANUARY 2027 · 00:00 WIB</p>
-
-    <p data-countdown-status></p>
-  </div>
-</section>
-
-
-    <!-- SCENE 4: CELEBRATION -->
+    <!-- SCENE 04: THE CELEBRATION -->
     <section class="scene" id="scene3">
       <div class="scene-content">
+
         <p class="eyebrow">LIGHT UP THE NIGHT</p>
 
         <h2 class="section-title">
@@ -153,19 +207,25 @@
         </p>
 
         <div class="fireworks-stage" id="fireworksStage">
-          <div class="fireworks-hint">✦ TAP ANYWHERE ✦</div>
+          <div class="fireworks-hint">
+            ✦ TAP ANYWHERE ✦
+          </div>
         </div>
 
-        <button class="primary-button" id="fireworksButton">
+        <button
+          class="primary-button"
+          id="fireworksButton"
+          type="button">
           LAUNCH FIREWORKS ✦
         </button>
+
       </div>
     </section>
 
-
-    <!-- SCENE 5: WISHES -->
+    <!-- SCENE 05: THE WISHING ROOM -->
     <section class="scene" id="scene4">
       <div class="scene-content">
+
         <p class="eyebrow">A MESSAGE FOR 2027</p>
 
         <h2 class="section-title">
@@ -180,20 +240,34 @@
         </p>
 
         <div class="wish-card" id="wishCard">
+
           <div class="wish-card-decoration">✦</div>
-          <p class="wish-card-label">MY WISH FOR 2027</p>
-          <h3 id="wishPreview">A year of beautiful beginnings.</h3>
-          <p class="wish-author" id="wishAuthor">YOUR NAME</p>
+
+          <p class="wish-card-label">
+            MY WISH FOR 2027
+          </p>
+
+          <h3 id="wishPreview">
+            A year of beautiful beginnings.
+          </h3>
+
+          <p class="wish-author" id="wishAuthor">
+            YOUR NAME
+          </p>
+
           <div class="wish-card-year">2027</div>
+
         </div>
 
         <div class="wish-form">
+
           <input
             type="text"
             id="visitorName"
             maxlength="30"
             placeholder="Your name"
             autocomplete="name"
+            aria-label="Your name"
           >
 
           <textarea
@@ -201,23 +275,32 @@
             maxlength="180"
             placeholder="Write your wish for 2027..."
             rows="3"
+            aria-label="Your wish for 2027"
           ></textarea>
 
-          <button class="primary-button" id="generateWish">
+          <button
+            class="primary-button"
+            id="generateWish"
+            type="button">
             CREATE MY WISH CARD
           </button>
 
-          <button class="secondary-button" id="downloadWish">
+          <button
+            class="secondary-button"
+            id="downloadWish"
+            type="button">
             ↓ DOWNLOAD WISH CARD
           </button>
+
         </div>
+
       </div>
     </section>
 
-
-    <!-- SCENE 6: MEMORY -->
+    <!-- SCENE 06: THE LAST CHAPTER -->
     <section class="scene" id="scene5">
       <div class="scene-content">
+
         <p class="eyebrow">BEFORE WE BEGIN AGAIN</p>
 
         <h2 class="section-title">
@@ -226,26 +309,35 @@
         </h2>
 
         <div class="memory-message">
-          <p data-id="Untuk semua cerita, pertemuan, kesempatan, dan pelajaran yang telah hadir."
-             data-en="For every story, encounter, opportunity, and lesson that came our way.">
+
+          <p
+            data-id="Untuk semua cerita, pertemuan, kesempatan, dan pelajaran yang telah hadir."
+            data-en="For every story, encounter, opportunity, and lesson that came our way.">
             Untuk semua cerita, pertemuan, kesempatan, dan pelajaran yang telah hadir.
           </p>
 
-          <p data-id="Tidak semua berjalan sesuai rencana. Namun setiap langkah telah membawa kita sampai di sini."
-             data-en="Not everything went as planned. Yet every step brought us here.">
+          <p
+            data-id="Tidak semua berjalan sesuai rencana. Namun setiap langkah telah membawa kita sampai di sini."
+            data-en="Not everything went as planned. Yet every step brought us here.">
             Tidak semua berjalan sesuai rencana. Namun setiap langkah telah membawa kita sampai di sini.
           </p>
+
         </div>
 
-        <div class="memory-signature">A chapter closes. A new one awaits.</div>
+        <div class="memory-signature">
+          A chapter closes. A new one awaits.
+        </div>
+
       </div>
     </section>
 
-
-    <!-- SCENE 7: GRAND FINALE -->
+    <!-- SCENE 07: THE GRAND FINALE -->
     <section class="scene finale-scene" id="scene6">
       <div class="scene-content">
-        <p class="eyebrow">THE MOMENT WE'VE BEEN WAITING FOR</p>
+
+        <p class="eyebrow">
+          THE MOMENT WE'VE BEEN WAITING FOR
+        </p>
 
         <h2 class="finale-title">
           HAPPY<br>
@@ -257,7 +349,10 @@
           May this year bring you endless possibilities.
         </p>
 
-        <button class="primary-button" id="finaleButton">
+        <button
+          class="primary-button"
+          id="finaleButton"
+          type="button">
           CELEBRATE THE MOMENT ✦
         </button>
 
@@ -270,31 +365,44 @@
           class="instagram-link"
           href="https://www.instagram.com/archive_figure/"
           target="_blank"
-          rel="noopener noreferrer"
-        >
+          rel="noopener noreferrer">
           FOLLOW @ARCHIVE_FIGURE ↗
         </a>
+
       </div>
     </section>
 
   </main>
 
-
   <!-- SCENE NAVIGATION -->
-  <nav class="scene-navigation">
-    <button id="backButton" class="nav-button" disabled>
+  <nav class="scene-navigation" aria-label="Experience navigation">
+
+    <button
+      id="backButton"
+      class="nav-button"
+      type="button"
+      disabled>
       ← BACK
     </button>
 
-    <div class="scene-indicator" id="sceneIndicator">
+    <div
+      class="scene-indicator"
+      id="sceneIndicator"
+      aria-live="polite">
       01 / 07
     </div>
 
-    <button id="nextButton" class="nav-button">
+    <button
+      id="nextButton"
+      class="nav-button"
+      type="button">
       NEXT →
     </button>
+
   </nav>
 
+  <!-- EXISTING APPLICATION SCRIPT -->
   <script src="script.js"></script>
+
 </body>
 </html>
