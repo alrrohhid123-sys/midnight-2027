@@ -1,7 +1,9 @@
-/* MIDNIGHT 2027
+
+/* =====================================
+   MIDNIGHT 2027
    Layout System
    Created by Archive Figure
-*/
+===================================== */
 
 :root {
   --navy: #080d1b;
@@ -12,12 +14,17 @@
   --muted: #9a9daf;
 }
 
+/* =====================================
+   BASE LAYOUT
+===================================== */
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--navy);
 }
 
 body {
@@ -35,8 +42,13 @@ img {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 a {
@@ -44,28 +56,28 @@ a {
   text-decoration: none;
 }
 
+/* =====================================
+   CONTAINER
+===================================== */
+
 .container {
   width: min(1200px, calc(100% - 48px));
   margin-inline: auto;
 }
 
+/* =====================================
+   SECTION
+===================================== */
+
 .section {
-  padding: 100px 0;
-}
-
-@media (max-width: 768px) {
-  .container {
-    width: min(100% - 32px, 600px);
-  }
-
-  .section {
-    padding: 64px 0;
-  }
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(80px, 10vh, 120px) 24px;
 }
 
 /* =====================================
-   MIDNIGHT 2027
-   SPA Layout Integration
+   SPA EXPERIENCE
 ===================================== */
 
 #experience {
@@ -88,16 +100,9 @@ a {
   display: block;
 }
 
-.section {
-  position: relative;
-  width: 100%;
-  padding: clamp(80px, 10vh, 120px) 24px;
-}
-
-.container {
-  width: min(100%, var(--container-width));
-  margin-inline: auto;
-}
+/* =====================================
+   PAGE TRANSITION
+===================================== */
 
 @keyframes midnightPageEnter {
   from {
@@ -111,7 +116,29 @@ a {
   }
 }
 
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 32px, 600px);
+  }
+
+  .section {
+    padding: 64px 16px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   #experience .page {
     animation: none;
   }
